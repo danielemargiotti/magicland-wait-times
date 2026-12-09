@@ -1,0 +1,1 @@
+# magicland-wait-times
