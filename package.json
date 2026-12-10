@@ -1,0 +1,16 @@
+{
+  "name": "magicland-wait-times",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sito web con tempi di attesa live delle attrazioni di un parco divertimenti. Progetto per imparare React, Node e WebSocket.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
