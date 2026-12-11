@@ -1,7 +1,7 @@
 import {attrazioni, eventi} from "./dati.js";
 import { attrazioniAperte, ordinaPerAttesa } from "./attrazioni.js";
 
-const pausa= (ms)=>new Promise((resolve)=>setTimeout(resolve,ms));
+const pausa= (ms: number)=>new Promise((resolve)=>setTimeout(resolve,ms));
 //pausa(1000).then(()=>console.log("Passato un secondo")).catch((err)=>console.log("errore: ", err));
 
 async function prova() {
@@ -29,7 +29,8 @@ async function mostraAttesa() {
         const lista=await caricaAttrazioni();
         console.log(ordinaPerAttesa(attrazioniAperte(lista)));
     }catch(errore){
-        console.log("impossibile caricare le attese: ", errore.message);
+        const messaggio=errore instanceof Error ? errore.message: String(errore);
+        console.log("impossibile caricare le attese: ", messaggio);
     }
 }
 
@@ -38,23 +39,26 @@ async function mostraEventi() {
         const listaE=await caricaEventi();
         console.log(listaE);
     }catch(errore){
-        console.log("impossibile caricare gli eventi: ", errore.message);
+        const messaggio=errore instanceof Error ? errore.message: String(errore);
+        console.log("impossibile caricare gli eventi: ", messaggio);
     }
 }
 try{
     const [a,e]=await Promise.all([caricaAttrazioni(), caricaEventi()]);
     console.log(a, e);
 }catch(errore){
-    console.log(errore.message);
+    const messaggio=errore instanceof Error ? errore.message: String(errore);
+    console.log(messaggio);
 }
 
-async function conTentativi(funzione, max=3) {
+async function conTentativi<T>(funzione: ()=>Promise<T>, max=3) {
     for (let tentativo=1; tentativo<=max; tentativo++){
         try{
-            res=await funzione();
+            const res=await funzione();
             console.log(res);
         } catch(errore){
-            console.log("Tentativo ", tentativo, "fallito: ", errore.message);
+            const messaggio=errore instanceof Error ? errore.message: String(errore);
+            console.log("Tentativo ", tentativo, "fallito: ", messaggio);
             if (tentativo==max) throw new Error("Numero massimo di tentativi raggiunto");
             else await pausa(500);
         }
