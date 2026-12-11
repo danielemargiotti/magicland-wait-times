@@ -3,3 +3,8 @@ export const attrazioni=[
   { nome: "Shock", attesa: 5, stato: "aperta" },
   { nome: "Le Rapide", attesa: 0, stato: "chiusa" },
 ];
+
+export const eventi=[
+  {titolo: "Parata", ora:"15:00"},
+  {titolo: "Spettacolo", ora:"16:30"},
+];
