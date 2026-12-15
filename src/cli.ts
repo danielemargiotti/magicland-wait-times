@@ -64,7 +64,9 @@ const TESTO_AIUTO = `Uso: npm start -- [opzioni]
 
 Opzioni:
   --stato aperta|chiusa   mostra solo le attrazioni in quello stato
-  ...                     (completa tu le altre)
+  --max-attesa N          mostra solo le attrazioni con attesa fino a N minuti
+  --ordina                ordina per attesa crescente |
+  -h, --help              mostra l'aiuto
 `;
 
 async function main(): Promise<void> {
