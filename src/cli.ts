@@ -2,7 +2,9 @@ import { readFile } from "node:fs/promises";
 
 import type { Attrazione, Stato } from "./tipi.js";
 import { parseArgs } from "node:util";
-import { ordinaPerAttesa, attesaMedia } from "./attrazioni.js";
+import { ordinaPerAttesa, attesaMedia, stampaAttrazione } from "./attrazioni.js";
+
+import { messaggioErrore } from "./errori.js";
 
 const FILE_DATI=new URL("../data/attrazioni.json", import.meta.url);
 
@@ -80,12 +82,14 @@ async function main(): Promise<void> {
     }
     const dati=await leggiAttrazioni();
     const risultato=applicaOpzioni(dati, values);
-    console.log(risultato);
+    for (const a of risultato) stampaAttrazione(a);
+    if (risultato.length>0) console.log("Attesa media: "+attesaMedia(risultato).toFixed(1));
+    else console.log("Nessuna attrazione trovata");
 }
 
 try {
   await main();
 } catch (errore) {
-  console.log(errore);
+  console.error("Errore: ",messaggioErrore(errore));
   process.exitCode=1;
 }

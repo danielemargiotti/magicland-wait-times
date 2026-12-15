@@ -1,5 +1,10 @@
 import { Attrazione } from "./tipi.js";
 
+export function stampaAttrazione(a: Attrazione){
+    if (a.stato==="aperta") console.log(`${a.nome} ${a.stato}: attesa ${a.attesa} minuti`);
+    else console.log(`${a.nome} ${a.stato}`);
+}
+
 export function attrazioniAperte(lista: Attrazione[]){
     return lista.filter((a)=>a.stato==="aperta");
 }
