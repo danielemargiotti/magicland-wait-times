@@ -12,3 +12,6 @@ CREATE TABLE tempi_attesa (
     minuti integer NOT NULL CHECK(minuti>=0),
     rilevato_alle timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE INDEX idx_tempi_attrazione_data
+  ON tempi_attesa (attrazione_id, rilevato_alle DESC);
